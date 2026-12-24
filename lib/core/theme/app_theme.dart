@@ -3,8 +3,8 @@ import '../constants/app_colors.dart';
 
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
-    scaffoldBackgroundColor: AppColors.background,
-    primaryColor: AppColors.primaryBlack,
+    scaffoldBackgroundColor: KovaColors.background,
+    primaryColor: KovaColors.primaryBlack,
     brightness: Brightness.light,
   );
 
