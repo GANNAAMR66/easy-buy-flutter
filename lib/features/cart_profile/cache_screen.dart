@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/kova_colors.dart';
+import 'package:easy_buy_flutter/core/constants/app_colors.dart';
 
 class CacheScreen extends StatefulWidget {
   const CacheScreen({super.key});

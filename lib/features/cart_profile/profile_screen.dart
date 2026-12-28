@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../theme/kova_colors.dart';
+import 'package:easy_buy_flutter/core/constants/app_colors.dart';
 import 'about_us_screen.dart';
 import 'cache_screen.dart';
 import 'contact_us_screen.dart';

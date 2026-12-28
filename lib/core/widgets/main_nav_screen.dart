@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/product_management/add_product_screen.dart';
+import '../../features/cart_profile/cart_item.dart';
 import '../../features/cart_profile/cart_screen.dart';
 import '../../features/cart_profile/profile_screen.dart';
 
@@ -13,18 +14,26 @@ class MainNavScreen extends StatefulWidget {
 
 class _MainNavScreenState extends State<MainNavScreen> {
   int _currentIndex = 0;
-
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    AddProductScreen(),
-    CartScreen(),
-    ProfileScreen(),
-  ];
+  bool _isDarkMode = false;
+  final List<CartItem> _cartItems = [];
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> screens = [
+      const HomeScreen(),
+      const AddProductScreen(),
+      CartScreen(
+        items: _cartItems,
+        onCartChanged: () => setState(() {}),
+      ),
+      ProfileScreen(
+        isDarkMode: _isDarkMode,
+        onDarkModeChanged: (value) => setState(() => _isDarkMode = value),
+      ),
+    ];
+
     return Scaffold(
-      body: _screens[_currentIndex],
+      body: screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),

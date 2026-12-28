@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../models/cart_item.dart';
-import '../theme/kova_colors.dart';
+import 'package:easy_buy_flutter/features/cart_profile/cart_item.dart';
+import 'package:easy_buy_flutter/core/constants/app_colors.dart';
 
 class CartScreen extends StatefulWidget {
   final List<CartItem> items;
