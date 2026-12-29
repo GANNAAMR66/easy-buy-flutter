@@ -19,7 +19,7 @@ class _MainNavScreenState extends State<MainNavScreen> {
     final List<Widget> screens = [
       const HomeScreen(),
       buildAddProductScreen(),
-      const CartScreen(),
+      CartScreen(items: const [], onCartChanged: () {}),
       ProfileScreen(isDarkMode: false, onDarkModeChanged: (_) {}),
     ];
 
@@ -39,3 +39,4 @@ class _MainNavScreenState extends State<MainNavScreen> {
     );
   }
 }
+
