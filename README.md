@@ -1,9 +1,9 @@
-# 🛍️ KOVA — Modern Flutter E-Commerce App
+﻿# 🛍️ KOVA — Modern Flutter E-Commerce App
 
-![Flutter](https://shields.io)
-![Dart](https://shields.io)
-![REST API](https://shields.io)
-![Creativa](https://shields.io)
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![REST API](https://img.shields.io/badge/REST_API-Integrated-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+![Creativa](https://img.shields.io/badge/Creativa-Final_Project-2EA44F?style=for-the-badge&logo=github&logoColor=white)
 
 
 **KOVA (Easy Buy Flutter)** is a full-featured, modern e-commerce mobile application built with **Flutter** as a collaborative team final project at **Creativa**. The app delivers a sleek, intuitive shopping experience for curated accessories, jewelry, bags, and daily essentials, featuring seamless product discovery, category filtering, product management, customer reviews, and persistent user sessions.
@@ -107,3 +107,4 @@ Follow these steps to run the project locally:
 <p align="center">
   Built with ❤️ by the <b>KOVA Team</b> at <b>Creativa</b>
 </p>
+
