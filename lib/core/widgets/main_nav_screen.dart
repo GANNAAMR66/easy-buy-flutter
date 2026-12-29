@@ -1,8 +1,8 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:easy_buy_flutter/injection.dart';
-import '../../features/home/home_screen.dart';
-import '../../features/cart_profile/cart_screen.dart';
-import '../../features/cart_profile/profile_screen.dart';
+import 'package:easy_buy_flutter/features/home/home_screen.dart';
+import 'package:easy_buy_flutter/features/cart_profile/cart_screen.dart';
+import 'package:easy_buy_flutter/features/cart_profile/profile_screen.dart';
 
 class MainNavScreen extends StatefulWidget {
   const MainNavScreen({super.key});
@@ -19,8 +19,8 @@ class _MainNavScreenState extends State<MainNavScreen> {
     final List<Widget> screens = [
       const HomeScreen(),
       buildAddProductScreen(),
-      const CartScreen(),
-      const ProfileScreen(),
+      CartScreen(items: const [], onToggleDarkMode: (_) {}, isDarkMode: false),
+      ProfileScreen(isDarkMode: false, onToggleDarkMode: (_) {}),
     ];
 
     return Scaffold(
@@ -39,4 +39,3 @@ class _MainNavScreenState extends State<MainNavScreen> {
     );
   }
 }
-
