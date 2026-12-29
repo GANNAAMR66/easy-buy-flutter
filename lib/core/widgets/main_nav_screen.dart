@@ -1,5 +1,5 @@
 ﻿import 'package:flutter/material.dart';
-import '../../injection.dart';
+import 'package:easy_buy_flutter/injection.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/cart_profile/cart_screen.dart';
 import '../../features/cart_profile/profile_screen.dart';
@@ -39,3 +39,4 @@ class _MainNavScreenState extends State<MainNavScreen> {
     );
   }
 }
+
