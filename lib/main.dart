@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/main_nav_screen.dart';
+import 'features/onboarding/splash_screen.dart';
 
 void main() {
   runApp(const KovaApp());
@@ -16,7 +16,7 @@ class KovaApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      home: const MainNavScreen(),
+      home: const SplashScreen(),
     );
   }
 }
