@@ -10,6 +10,16 @@
 
 ---
 
+<h2 align="center">📱 App Preview</h2>
+
+<p align="center">
+  <a href="حطي_رابط_جوجل_درايف_للفيديو_هنا">
+    👉 <b>Click here to see the full demo for the entire app</b>
+  </a>
+</p>
+
+---
+
 ## ✨ Key Features
 
 * **🚀 Splash & Interactive Onboarding:** Custom branded splash screen with smooth progress indicator, followed by a multi-page onboarding experience persisted via `shared_preferences`.
