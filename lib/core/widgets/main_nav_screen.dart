@@ -19,8 +19,8 @@ class _MainNavScreenState extends State<MainNavScreen> {
     final List<Widget> screens = [
       const HomeScreen(),
       buildAddProductScreen(),
-      CartScreen(items: const [], onToggleDarkMode: (_) {}, isDarkMode: false),
-      ProfileScreen(isDarkMode: false, onToggleDarkMode: (_) {}),
+      const CartScreen(),
+      ProfileScreen(isDarkMode: false, onDarkModeChanged: (_) {}),
     ];
 
     return Scaffold(
