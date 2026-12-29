@@ -55,7 +55,7 @@ class ReviewSection extends StatelessWidget {
           Card(
             child: ListTile(
               leading: CircleAvatar(
-                backgroundImage: AssetImage(review.avatar),
+                child: const Icon(Icons.person),
               ),
               title: Text(review.name),
               subtitle: Text('${review.date}\n${review.comment}'),
