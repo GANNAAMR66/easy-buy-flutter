@@ -108,7 +108,7 @@ Follow these steps to run the project locally:
 * **Mostafa Farouk** ([@MostafaFarouk793](https://github.com)) — *Splash Screen, Onboarding & Theme*
 * **Youssef Alaa** ([@youssefalaa9435-creator](https://github.com)) — *Authentication (Sign In / Sign Up) & API Client*
 * **Salma Ali** ([@salma-li](https://github.com)) — *Product Details & Customer Reviews*
-* **Abdo Ahmed** ([@abdoahmedmohamed251-cyber](https://github.com)) — *Product Management (Add & Delete Product)*
+* **Khaled Shaban** ([@khaledshaban0](https://github.com/khaledshaban0)) — *Product Management (Add & Delete Product)*
 * **Youssef Taha** ([@Yousseftaha7](https://github.com)) — *Shopping Cart, Profile & Info Screens*
 * **Karem Osama** ([@karemosama5052-creator](https://github.com)) — *App Demo, Presentation & Final Testing*
 
