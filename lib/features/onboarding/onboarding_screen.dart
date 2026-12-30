@@ -1,6 +1,9 @@
+﻿import '../auth/dio_client.dart';
 import 'package:flutter/material.dart';
+import '../auth/auth_remote_datasource.dart';
 import '../auth/sign_in_screen.dart';
 import '../../core/constants/app_colors.dart';
+import '../auth/token_storage.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -29,7 +32,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _goToSignIn() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const SignInScreen()),
+      MaterialPageRoute(
+        builder: (_) => SignInScreen(
+          authDataSource: AuthRemoteDataSource(DioClient(TokenStorage()).dio, TokenStorage()),
+        ),
+      ),
     );
   }
 
@@ -118,3 +125,4 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 }
+

@@ -1,3 +1,4 @@
+﻿import 'core/auth/auth_session.dart';
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'features/onboarding/splash_screen.dart';
@@ -11,12 +12,18 @@ class KovaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'KOVA',
+    return ValueListenableBuilder<ThemeMode>(
+  valueListenable: AuthSession.instance.themeMode,
+  builder: (_, mode, __) => MaterialApp(
+    title: 'KOVA',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       home: const SplashScreen(),
-    );
+    themeMode: mode,
+  ),
+);
   }
 }
+
+

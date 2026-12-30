@@ -1,3 +1,6 @@
+﻿import 'dart:io';
+import 'package:dio/io.dart';
+import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import 'api_endpoints.dart';
 import 'token_storage.dart';
@@ -18,6 +21,13 @@ class DioClient {
       },
     ),
   ) {
+    if (kDebugMode) {
+      (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
+        final client = HttpClient();
+        client.badCertificateCallback = (cert, host, port) => kDebugMode && host == 'accessories-eshop.runasp.net';
+        return client;
+      };
+    }
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -44,6 +54,7 @@ class DioClient {
                     headers: {'Content-Type': 'application/json'},
                   ),
                 );
+      _configureRunaspDebugCert(refreshDio);
                 final response = await refreshDio.post(
                   ApiEndpoints.refreshToken,
                   data: {
@@ -77,3 +88,16 @@ class DioClient {
     );
   }
 }
+
+void _configureRunaspDebugCert(Dio client) {
+  if (!kDebugMode) return;
+  client.httpClientAdapter = IOHttpClientAdapter(
+    createHttpClient: () {
+      final httpClient = HttpClient();
+      httpClient.badCertificateCallback = (cert, host, port) =>
+          kDebugMode && host == 'accessories-eshop.runasp.net';
+      return httpClient;
+    },
+  );
+}
+

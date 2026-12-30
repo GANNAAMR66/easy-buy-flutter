@@ -1,8 +1,10 @@
-﻿import 'package:dio/dio.dart';
+﻿import '../../core/auth/auth_session.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'auth_remote_datasource.dart';
 import 'sign_up_screen.dart';
+import '../../core/widgets/main_nav_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   final AuthRemoteDataSource authDataSource;
@@ -31,13 +33,30 @@ class _SignInScreenState extends State<SignInScreen> {
   String _extractErrorMessage(Object error) {
     if (error is DioException) {
       final data = error.response?.data;
-      if (data is Map<String, dynamic> && data['message'] != null) {
-        return data['message'].toString();
+      final status = error.response?.statusCode;
+      // ignore: avoid_print
+      print('LOGIN DioException type=${error.type} status=$status msg=${error.message} data=$data');
+      if (data is Map<String, dynamic>) {
+        if (data['message'] != null) return data['message'].toString();
+        if (data['errors'] is Map) {
+          final errs = (data['errors'] as Map).values
+              .expand((v) => v is List ? v : [v])
+              .map((e) => e.toString())
+              .toList();
+          if (errs.isNotEmpty) return errs.join('\n');
+        }
+        final fallback = data['title'] ?? data['detail'];
+        if (fallback != null) return fallback.toString();
       }
-      if (error.response?.statusCode == 401) {
-        return 'Invalid email or password.';
+      if (status == 401) return 'Invalid email or password.';
+      if (error.type == DioExceptionType.connectionError) {
+        return 'Connection error (check emulator internet / SSL / host).';
       }
-      return error.message ?? 'Network error occurred.';
+      if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
+        return 'Request timed out. Try again.';
+      }
+      return error.message ?? 'Network error occurred (status: ${status ?? 'none'}).';
     }
     return 'Something went wrong.';
   }
@@ -52,10 +71,20 @@ class _SignInScreenState extends State<SignInScreen> {
       );
       if (!mounted) return;
       final me = await widget.authDataSource.getMe();
+      AuthSession.instance.setUserFromMe(
+        me,
+        fallbackEmail: _emailController.text.trim(),
+      );
       if (!mounted) return;
       final displayName = (me['fullName'] ?? me['email'] ?? 'User').toString();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Welcome back, $displayName')),
+      );
+      await Future.delayed(const Duration(milliseconds: 600));
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const MainNavScreen()),
+        (route) => false,
       );
     } catch (e) {
       if (!mounted) return;
@@ -308,4 +337,6 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 }
+
+
 

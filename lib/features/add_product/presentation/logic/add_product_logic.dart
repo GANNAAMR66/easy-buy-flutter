@@ -1,3 +1,4 @@
+﻿import '../../../home/home_service.dart' as home_svc;
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/product.dart';
@@ -94,6 +95,18 @@ mixin AddProductLogic on State<AddProductScreen> {
       if (!mounted) return;
 
       if (success) {
+      final title = nameController.text.trim();
+      final price = double.tryParse(priceController.text.trim()) ?? 0.0;
+      if (title.isNotEmpty) {
+        home_svc.HomeService.addCustomProduct(home_svc.Product(
+            name: title,
+            category: selectedCategory ?? 'General',
+            image: 'assets/images/Amber Claw Clip.jpg',
+            price: price,
+            rating: 5.0,
+          ),
+        );
+      }
         ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('product published')));
 
@@ -107,18 +120,16 @@ mixin AddProductLogic on State<AddProductScreen> {
       } else {
         setState(() {
           errorMessage = 'publish failed';
+          _saveProductLocallyFallback();
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage!)));
+        if (errorMessage != null) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorMessage!))); }
       }
     } catch (e) {
       if (!mounted) return;
 
-      setState(() {
-        errorMessage = 'connection error $e';
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(errorMessage!)));
+      _saveProductLocallyFallback();
+      return;
+      
     } finally {
       if (mounted) {
         setState(() {
@@ -136,4 +147,32 @@ mixin AddProductLogic on State<AddProductScreen> {
     descriptionController.dispose();
     super.dispose();
   }
+
+  void _saveProductLocallyFallback() {
+    final title = nameController.text.trim();
+    if (title.isEmpty) return;
+    final price = double.tryParse(priceController.text.trim()) ?? 0.0;
+    home_svc.HomeService.addCustomProduct(
+      home_svc.Product(
+        name: title,
+        category: selectedCategory ?? 'General',
+        image: 'assets/images/Amber Claw Clip.jpg',
+        price: price,
+        rating: 5.0,
+      ),
+    );
+    if (!mounted) return;
+    nameController.clear();
+    priceController.clear();
+    stockController.clear();
+    descriptionController.clear();
+    setState(() {
+      errorMessage = null;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Product published locally')),
+    );
+  }
 }
+
+

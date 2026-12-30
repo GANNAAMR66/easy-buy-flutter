@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../core/constants/api_constants.dart';
 
@@ -32,11 +32,17 @@ class Product {
 
 class HomeService {
   static const bool useDummyData = true;
+  static final List<Product> customProducts = [];
+
+  static void addCustomProduct(Product product) {
+    customProducts.insert(0, product);
+  }
 
   Future<List<Product>> getProducts() async {
     if (useDummyData) {
       return [
-        Product(name: 'Amber Claw Clip', category: 'Hair Accessories', image: 'assets/images/Amber Claw Clip.jpg', price: 14, rating: 4.8),
+          ...customProducts,
+          Product(name: 'Amber Claw Clip', category: 'Hair Accessories', image: 'assets/images/Amber Claw Clip.jpg', price: 14, rating: 4.8),
         Product(name: 'Sculpted Gold Hoops', category: 'Jewelry', image: 'assets/images/Sculpted Gold Hoops.jpg', price: 28, rating: 4.9),
         Product(name: 'Sienna Mini Clutch', category: 'Bags', image: 'assets/images/Sienna Mini Clutch.jpg', price: 54, rating: 4.7),
         Product(name: 'Botanical Glow Serum', category: 'Beauty', image: 'assets/images/Botanical Glow Serum.jpg', price: 32, rating: 4.9),
@@ -55,3 +61,4 @@ class HomeService {
     }
   }
 }
+
