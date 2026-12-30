@@ -13,7 +13,7 @@
 <h2 align="center">📱 App Preview</h2>
 
 <p align="center">
-  <a href="حطي_رابط_جوجل_درايف_للفيديو_هنا">
+  <a href="https://drive.google.com/file/d/1yWQPYg3LAxw1j6FoQi5ZG3GU5-4OrIt7/view?pli=1">
     👉 <b>Click here to see the full demo for the entire app</b>
   </a>
 </p>
@@ -37,11 +37,11 @@
 
 | Splash & Onboarding | Sign In & Sign Up | Home & Categories |
 | :---: | :---: | :---: |
-| ![Onboarding](assets/images/on%20board%201.png) | *Add Auth Screenshot* | ![Banner](assets/images/banner.jpg) |
+| ![Onboarding](assets/images/on%20board%201.png) | * ![Sign In & Sign Up](assets/images/Auth.jpg)* | ![Banner](assets/images/banner.jpg) |
 
 | Product Details & Reviews | Add Product | Cart & Profile |
 | :---: | :---: | :---: |
-| ![Product](assets/images/Amber%20Claw%20Clip.jpg) | *Add Form Screenshot* | *Add Cart Screenshot* |
+| ![Product](assets/images/Amber%20Claw%20Clip.jpg) | * ![Add Product](assets/images/Add_Product.jpg)* | ![Cart](assets/images/cart.jpg)|
 
 ---
 
@@ -105,13 +105,11 @@ Follow these steps to run the project locally:
 ## 👥 Team Contributors (Creativa Flutter Track)
 
 * **Ganna Amr** ([@GANNAAMR66](https://github.com/GANNAAMR66)) — *Project Architecture & Home Screen*
-* **Mostafa Farouk** ([@MostafaFarouk793](https://github.com)) — *Splash Screen, Onboarding & Theme*
-* **Youssef Alaa** ([@youssefalaa9435-creator](https://github.com)) — *Authentication (Sign In / Sign Up) & API Client*
+* **Mostafa Farouk** ([@MostafaFarouk793](https://github.com)) — *Splash Screen, Onboarding, Theme &Presentation*
+* **Youssef Alaa** ([@youssefalaa9435-creator](https://github.com)) — *Authentication (Sign In / Sign Up), API Client ,Final Testing&App Demo*
 * **Salma Ali** ([@salma-li](https://github.com)) — *Product Details & Customer Reviews*
-* **Khaled Shaban** ([@khaledshaban0](https://github.com/khaledshaban0)) — *Product Management (Add & Delete Product)*
+* **Khaled Shaban** ([@khaledshaban0](https://github.com/khaledshaban0)) — *Product Management (Add Product)*
 * **Youssef Taha** ([@Yousseftaha7](https://github.com)) — *Shopping Cart, Profile & Info Screens*
-* **Karem Osama** ([@karemosama5052-creator](https://github.com)) — *App Demo, Presentation & Final Testing*
-
 ---
 
 <p align="center">
