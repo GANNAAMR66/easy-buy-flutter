@@ -1,3 +1,4 @@
+﻿import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../home_service.dart';
@@ -13,7 +14,7 @@ Widget appImage(String path) {
   if (path.startsWith('http')) {
     return Image.network(path, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: errorIcon);
   }
-  return Image.asset(path, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: errorIcon);
+  return _buildSmartImage(path, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: errorIcon);
 }
 
 class ProductCard extends StatelessWidget {
@@ -106,4 +107,14 @@ class ProductCard extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildSmartImage(String path, {double? width, double? height, BoxFit fit = BoxFit.cover, Widget Function(BuildContext, Object, StackTrace?)? errorBuilder}) {
+  final clean = path.trim();
+  final isAsset = clean.startsWith('assets/');
+  if (isAsset) {
+    return Image.asset(clean, width: width, height: height, fit: fit, errorBuilder: errorBuilder);
+  }
+  final filePath = clean.startsWith('file://') ? Uri.parse(clean).toFilePath() : clean;
+  return Image.file(File(filePath), width: width, height: height, fit: fit, errorBuilder: errorBuilder);
 }

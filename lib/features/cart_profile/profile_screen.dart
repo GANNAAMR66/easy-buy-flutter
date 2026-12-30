@@ -1,3 +1,8 @@
+﻿import '../auth/token_storage.dart';
+import '../auth/auth_remote_datasource.dart';
+import '../auth/dio_client.dart';
+import '../auth/sign_in_screen.dart';
+import '../../core/auth/auth_session.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:easy_buy_flutter/core/constants/app_colors.dart';
@@ -67,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Maya Lin',
+              AuthSession.instance.userName.value,
               style: GoogleFonts.playfairDisplay(
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
@@ -76,7 +81,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'maya.lin@kova.studio',
+              AuthSession.instance.userEmail.value,
               style: GoogleFonts.inter(fontSize: 13, color: subTextColor),
             ),
             const SizedBox(height: 12),
@@ -186,11 +191,11 @@ class ProfileScreen extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Logged out', style: GoogleFonts.inter()),
-                      backgroundColor: KovaColors.primary,
-                    ),
+                  AuthSession.instance.logout();
+                  if (!context.mounted) return;
+                  Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => SignInScreen(authDataSource: AuthRemoteDataSource(DioClient(TokenStorage()).dio, TokenStorage()))),
+                    (route) => false,
                   );
                 },
                 icon: const Icon(Icons.logout, size: 18),
@@ -259,3 +264,5 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+

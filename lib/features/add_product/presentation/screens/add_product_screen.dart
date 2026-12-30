@@ -1,3 +1,5 @@
+﻿import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -60,12 +62,28 @@ class _AddProductScreenState extends State<AddProductScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                'assets/images/product.png',
-                height: 154,
-                fit: BoxFit.cover,
+            GestureDetector(
+              onTap: pickProductImage,
+              child: Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: _buildPickedOrAssetImage(selectedImagePath),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black54,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Text(
+                      'Change Photo',
+                      style: TextStyle(color: Colors.white, fontSize: 12),
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -135,6 +153,41 @@ class _AddProductScreenState extends State<AddProductScreen>
           ],
         ),
       ),
+    );
+  }
+  String? selectedImagePath;
+
+  Future<void> pickProductImage() async {
+    final picker = ImagePicker();
+    final XFile? file = await picker.pickImage(source: ImageSource.gallery);
+    if (file == null || !mounted) return;
+    setState(() {
+      selectedImagePath = file.path;
+    });
+  }
+
+  Widget _buildPickedOrAssetImage(String? pickedPath) {
+    if (pickedPath != null && pickedPath.trim().isNotEmpty) {
+      final clean = pickedPath.trim();
+      final filePath = clean.startsWith('file://') ? Uri.parse(clean).toFilePath() : clean;
+      return Image.file(
+        File(filePath),
+        height: 154,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Image.asset(
+          'assets/images/Amber Claw Clip.jpg',
+          height: 154,
+          width: double.infinity,
+          fit: BoxFit.cover,
+        ),
+      );
+    }
+    return Image.asset(
+      'assets/images/Amber Claw Clip.jpg',
+      height: 154,
+      width: double.infinity,
+      fit: BoxFit.cover,
     );
   }
 }

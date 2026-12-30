@@ -1,3 +1,6 @@
+﻿import '../product_details/details_screen.dart';
+import '../product_details/product_model.dart';
+import '../../core/auth/auth_session.dart';
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import 'home_service.dart';
@@ -54,13 +57,24 @@ class _HomeScreenState extends State<HomeScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Hello, Maya!', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'serif', color: KovaColors.charcoal)),
+                    ValueListenableBuilder<String>(
+  valueListenable: AuthSession.instance.userName,
+  builder: (_, name, __) => Text(
+    'Hello, $name!',
+    style: const TextStyle(
+      fontSize: 20,
+      fontWeight: FontWeight.bold,
+      fontFamily: 'serif',
+      color: KovaColors.charcoal,
+    ),
+  ),
+),
                     Text('San Francisco, CA', style: TextStyle(fontSize: 12, color: KovaColors.outline)),
                   ],
                 ),
@@ -201,16 +215,62 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       itemBuilder: (context, index) {
         Product product = shown[index];
-        return ProductCard(
+        return GestureDetector(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ProductDetailsScreen(
+                        products: [
+                          ProductDetailsModel(
+                            id: product.name.toLowerCase().replaceAll(' ', '_'),
+                            title: product.name,
+                            category: product.category,
+                            description: sampleKovaProduct.description,
+                            price: product.price,
+                            rating: product.rating,
+                            reviewsCount: sampleKovaProduct.reviewsCount,
+                            images: [product.image, ...sampleKovaProduct.images],
+                            colorHexes: sampleKovaProduct.colorHexes,
+                            colorNames: sampleKovaProduct.colorNames,
+                            ratingBreakdown: sampleKovaProduct.ratingBreakdown,
+                            reviews: sampleKovaProduct.reviews,
+                          ),
+                          sampleKovaProduct,
+                        ],
+                        onAddToCart: (selectedProduct, colorIndex, qty) {
+    final colors = selectedProduct.colorNames;
+    final colorName = (colorIndex >= 0 && colorIndex < colors.length) ? colors[colorIndex] : null;
+    AuthSession.instance.addProductToCart(
+      selectedProduct,
+      quantity: qty,
+      selectedColor: colorName,
+    );
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${selectedProduct.title} (x$qty) added to cart')),
+    );
+  },
+                      ),
+                    ),
+                  );
+                },
+                child: ProductCard(
           product: product,
           onFavorite: () => setState(() => product.isFavorite = !product.isFavorite),
-          onAddToCart: () {
+          onAddToCart: () { AuthSession.instance.addProductToCart(product);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('${product.name} added to cart')),
             );
           },
-        );
+        ),
+              );
       },
     );
   }
 }
+
+
+
+
+
+
+

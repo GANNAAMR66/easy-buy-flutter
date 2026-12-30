@@ -1,3 +1,4 @@
+﻿import 'dart:io';
 import 'package:flutter/material.dart';
 import 'product_model.dart';
 import 'review_section.dart';
@@ -111,8 +112,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               colorIndex = 0;
               quantity = 1;
             }),
-            itemBuilder: (context, i) => Image.asset(
-              widget.products[i].images.first,
+            itemBuilder: (context, i) => _buildSmartImage(widget.products[i].images.first,
               fit: BoxFit.cover,
             ),
           ),
@@ -201,4 +201,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ),
     );
   }
+}
+
+
+Widget _buildSmartImage(
+  String path, {
+  double? width,
+  double? height,
+  BoxFit fit = BoxFit.cover,
+  Widget Function(BuildContext, Object, StackTrace?)? errorBuilder,
+}) {
+  final clean = path.trim();
+  if (clean.startsWith('assets/')) {
+    return Image.asset(clean, width: width, height: height, fit: fit, errorBuilder: errorBuilder);
+  }
+  final filePath = clean.startsWith('file://') ? Uri.parse(clean).toFilePath() : clean;
+  return Image.file(File(filePath), width: width, height: height, fit: fit, errorBuilder: errorBuilder);
 }

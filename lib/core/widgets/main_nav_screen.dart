@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import '../auth/auth_session.dart';
+import 'package:flutter/material.dart';
 import 'package:easy_buy_flutter/injection.dart';
 import 'package:easy_buy_flutter/features/home/home_screen.dart';
 import 'package:easy_buy_flutter/features/cart_profile/cart_screen.dart';
@@ -19,8 +20,20 @@ class _MainNavScreenState extends State<MainNavScreen> {
     final List<Widget> screens = [
       const HomeScreen(),
       buildAddProductScreen(),
-      CartScreen(items: const [], onCartChanged: () {}),
-      ProfileScreen(isDarkMode: false, onDarkModeChanged: (_) {}),
+      ValueListenableBuilder(
+  valueListenable: AuthSession.instance.cartItems,
+  builder: (_, items, __) => CartScreen(
+    items: items,
+    onCartChanged: () => AuthSession.instance.notifyCartChanged(),
+  ),
+),
+      ValueListenableBuilder<ThemeMode>(
+  valueListenable: AuthSession.instance.themeMode,
+  builder: (_, mode, __) => ProfileScreen(
+    isDarkMode: mode == ThemeMode.dark,
+    onDarkModeChanged: (v) => AuthSession.instance.toggleDarkMode(v),
+  ),
+),
     ];
 
     return Scaffold(
@@ -39,4 +52,6 @@ class _MainNavScreenState extends State<MainNavScreen> {
     );
   }
 }
+
+
 
