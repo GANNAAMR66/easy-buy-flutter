@@ -37,11 +37,11 @@
 
 | Splash & Onboarding | Sign In & Sign Up | Home & Categories |
 | :---: | :---: | :---: |
-| ![Onboarding](assets/images/on%20board%201.png) | * ![Sign In & Sign Up](assets/images/Auth.jpg)* | ![Banner](assets/images/banner.jpg) |
+| ![Onboarding](assets/images/onBoarding.jpg) | ![Sign In & Sign Up](assets/images/Auth.jpg) | ![Banner](assets/images/HomeScreen.jpg) |
 
 | Product Details & Reviews | Add Product | Cart & Profile |
 | :---: | :---: | :---: |
-| ![Product](assets/images/Amber%20Claw%20Clip.jpg) | * ![Add Product](assets/images/Add_Product.jpg)* | ![Cart](assets/images/cart.jpg)|
+| ![Product](assets/images/Description.jpg) |  ![Add Product](assets/images/Add_Product.jpg) | ![Cart](assets/images/cart.jpg)|
 
 ---
 
